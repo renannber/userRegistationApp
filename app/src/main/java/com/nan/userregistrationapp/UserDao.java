@@ -6,6 +6,8 @@ package com.nan.userregistrationapp;
 import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.Query;
+import androidx.room.Update; // ← novo
+import androidx.room.Delete; // ← novo
 
 
 import java.util.List;
@@ -16,9 +18,16 @@ public interface UserDao {
     //A anotação @insert informa a Room que este método deve ser para inserir dados
 
     @Insert
-    void Insert(User user);
+    void insert(User user);
     //Método para buscar todos os usuários cadastrados no BD
     //A anotação @Query permite definir uma consulta SQL personalizada
+    @Update
+    void update(User user);
+
+    @Delete
+    void delete(User user);
+
+
     @Query("SELECT * FROM user")
     //Salvar o que foi selecionado no banco de dados em uma lista
     List<User> getAllUsers();
